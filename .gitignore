@@ -1,0 +1,40 @@
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Node / frontend build output
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Local data created at run time (personal: calibration, usage history, settings)
+settings.json
+calibration.json
+sessions.json
+sessions.json.corrupt
+*.tmp
+
+# --- Secrets and local configuration - never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+agent_token
+.eyecursor/
+
+# --- Test harness output, editors, OS files
+.vercel/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

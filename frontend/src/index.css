@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ design tokens */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* surfaces: ink with a blue undertone, never pure black */
+  --color-ink: #0d1017;
+  --color-sunken: #0a0c12;
+  --color-panel: #131722;
+  --color-raised: #1a1f2d;
+  --color-hover: #212738;
+  --color-line: rgb(150 165 215 / 0.12);
+  --color-line-strong: rgb(150 165 215 / 0.24);
+
+  /* text */
+  --color-fg: #e8ebf5;
+  --color-muted: #9aa2ba;
+  --color-faint: #7b839c;
+
+  /* iris is the brand accent; the signal colours mirror the camera overlay drawn by the engine */
+  --color-iris: #8d9bff;
+  --color-iris-deep: #6475f5;
+  --color-face: #55c8f5;
+  --color-eye: #3fdc98;
+  --color-pupil: #ff6178;
+  --color-amber: #f5b94e;
+
+  --radius-panel: 1rem;
+  --radius-control: 0.625rem;
+  --shadow-pop: 0 18px 50px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(150 165 215 / 0.14);
+}
+
+/* ------------------------------------------------------------------ light theme (same tokens, new values) */
+:root[data-theme="light"] {
+  --color-ink: #f4f6fb;
+  --color-sunken: #e9ecf4;
+  --color-panel: #ffffff;
+  --color-raised: #eef1f8;
+  --color-hover: #e3e7f2;
+  --color-line: rgb(35 48 95 / 0.11);
+  --color-line-strong: rgb(35 48 95 / 0.22);
+  --color-fg: #131826;
+  --color-muted: #4a5270;
+  --color-faint: #68708d;
+  --color-iris: #4a5adf;
+  --color-iris-deep: #3a49c4;
+  --color-face: #0a7fb0;
+  --color-eye: #0b8f5d;
+  --color-pupil: #d02c47;
+  --color-amber: #a8650a;
+  --shadow-pop: 0 18px 50px -14px rgb(25 35 80 / 0.28), 0 0 0 1px rgb(35 48 95 / 0.1);
+  --glow: rgb(74 90 223 / 0.10);
+  --panel-hi: rgb(255 255 255 / 0.9);
+  --panel-shadow: 0 1px 2px rgb(25 35 80 / 0.05), 0 8px 24px -12px rgb(25 35 80 / 0.12);
+  color-scheme: light;
+}
+/* a surface that must stay dark in either theme (full-screen calibration) */
+.force-dark {
+  --color-ink: #0d1017; --color-sunken: #0a0c12; --color-panel: #131722; --color-raised: #1a1f2d; --color-hover: #212738;
+  --color-line: rgb(150 165 215 / 0.12); --color-line-strong: rgb(150 165 215 / 0.24);
+  --color-fg: #e8ebf5; --color-muted: #9aa2ba; --color-faint: #7b839c;
+  --color-iris: #8d9bff; --color-iris-deep: #6475f5; --color-face: #55c8f5; --color-eye: #3fdc98; --color-pupil: #ff6178; --color-amber: #f5b94e;
+}
+:root { --glow: rgb(141 155 255 / 0.10); --panel-hi: rgb(255 255 255 / 0.045); --panel-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -18px rgb(0 0 0 / 0.7); }
+
+@layer base {
+  html { color-scheme: dark; }
+  html, body { transition: background-color 200ms, color 200ms; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(60rem 28rem at 78% -8%, var(--glow), transparent 70%),
+      var(--color-ink);
+    background-attachment: fixed;
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 { letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-iris); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: rgb(141 155 255 / 0.35); }
+  button, a, [role="switch"], [role="radio"] { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), [role="switch"], [role="radio"], select { cursor: pointer; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgb(150 165 215 / 0.18); border-radius: 10px; border: 2px solid var(--color-ink); }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(150 165 215 / 0.3); }
+}
+
+@layer components {
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  /* cards: a faint top highlight and soft depth instead of flat boxes */
+  .surface { background: linear-gradient(180deg, var(--panel-hi), transparent 42%), var(--color-panel); box-shadow: var(--panel-shadow); }
+  .surface-hover { transition: border-color 160ms, transform 160ms; }
+  .surface-hover:hover { border-color: var(--color-line-strong); transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(180deg, color-mix(in oklab, var(--color-iris) 88%, white), var(--color-iris)); box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 18px -8px var(--color-iris); }
+  .page-in { animation: page-in 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* range input in the iris colour */
+  .range { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; }
+  .range::-webkit-slider-runnable-track { height: 6px; border-radius: 99px;
+    background: linear-gradient(to right, var(--color-iris) var(--fill, 0%), var(--color-raised) var(--fill, 0%)); }
+  .range::-moz-range-track { height: 6px; border-radius: 99px; background: var(--color-raised); }
+  .range::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--color-iris); }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 99px;
+    background: var(--color-fg); border: 3px solid var(--color-iris-deep); box-shadow: 0 2px 8px rgb(0 0 0 / 0.5); }
+  .range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 99px; background: var(--color-fg); border: 3px solid var(--color-iris-deep); }
+  .range:disabled { opacity: 0.4; }
+}
+
+/* ------------------------------------------------------------------ the one moment of motion: the eye opening */
+.eye-lid { transform-origin: 50% 50%; transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms; }
+.eye-lid[data-open="false"] { transform: scaleY(0.12); opacity: 0.8; }
+.eye-iris { transition: transform 110ms linear; }
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 97 120 / 0.55); } 100% { box-shadow: 0 0 0 12px rgb(255 97 120 / 0); } }
+.pulse-danger { animation: pulse-ring 1.6s ease-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in 180ms ease-out; }
+@keyframes dialog-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+.dialog-in { animation: dialog-in 160ms ease-out; }
+@keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: calc(200px + 100%) 0; } }
+.skeleton { background: linear-gradient(90deg, var(--color-raised) 0, var(--color-hover) 50%, var(--color-raised) 100%) no-repeat;
+  background-size: 200px 100%; animation: shimmer 1.4s infinite linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+:root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] *::before, :root[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+}

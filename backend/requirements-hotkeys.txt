@@ -1,0 +1,3 @@
+# OPTIONAL: global F8 / ESC emergency-stop keys that work when the browser is not focused.
+# (Needs an X11 session on Linux; macOS needs the "Input Monitoring" permission.)
+pynput>=1.7.6
